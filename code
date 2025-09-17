@@ -1,0 +1,53 @@
+const CYCLES = 2;
+
+// Рандомная задержка: от min до max мс
+const randSleep = async (min = 1000, max = 3000) => {
+  const delay = min + Math.random() * (max - min);
+  return new Promise(res => setTimeout(res, delay));
+};
+
+// Поиск кнопки/элемента по тексту
+const getElementByText = (selector, text) => {
+  const elems = document.querySelectorAll(selector);
+  for (let el of elems) {
+    if (el.textContent.trim() === text) {
+      return el;
+    }
+  }
+  return null;
+};
+
+const runCycle = async (i) => {
+  console.log(`🔁 Цикл ${i + 1} начинается...`);
+
+  // Buy
+  document.querySelector("button.buy.flex-1")?.click();
+  await randSleep();
+
+  getElementByText("div.slider-point-fix", "100%")?.click();
+  await randSleep();
+
+  getElementByText("#sfeOrderPlaceBtn", "Buy")?.click();
+  await randSleep(2000, 4000);
+
+  // Sell
+  document.querySelector("button.sell.flex-1")?.click();
+  await randSleep();
+
+  getElementByText("div.slider-point-fix", "100%")?.click();
+  await randSleep();
+
+  getElementByText("#sfeOrderPlaceBtn", "Sell")?.click();
+  await randSleep(3000, 5000);
+
+  console.log(`✅ Цикл ${i + 1} завершён`);
+};
+
+const run = async () => {
+  for (let i = 0; i < CYCLES; i++) {
+    await runCycle(i);
+  }
+  console.log("🎉 Все циклы завершены");
+};
+
+run();
